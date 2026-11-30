@@ -135,6 +135,7 @@
     quando(s) { const n = FM.dias(s); return n === 0 ? 'hoje' : n === 1 ? 'ontem' : n === -1 ? 'amanhã' : n > 0 ? `há ${n} dias` : `em ${-n} dias`; },
     /* telefone: só dígitos, sem 55, e tolera celular com ou sem o nono dígito */
     fone(s) { let d = String(s).replace(/\D/g, '').replace(/^0+/, ''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); return d; },
+    mostraFone(s) { const d = FM.fone(s); return d.length >= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, -4)}-${d.slice(-4)}` : s; },
     fone8(s) { const d = FM.fone(s); return d.length === 11 && d[2] === '9' ? d.slice(0, 2) + d.slice(3) : d; },
     conferir(s) {
       const d = FM.fone(s); if (d.length < 10) return { r: 'curto' };

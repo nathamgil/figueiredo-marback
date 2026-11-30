@@ -49,7 +49,7 @@
   if (G) G.addEventListener('submit', ev => {
     ev.preventDefault(); const n = $('#g-num').value, r = $('#g-rel').value.trim();
     if (FM.fone(n).length < 10 || !r) { $('#g-erro').textContent = 'Preencha o número com DDD e o que pediram.'; return; }
-    db.golpes.unshift({ id: FM.id('g'), quando: FM.hoje(), numero: n, relato: r, quem: $('#g-quem').value.trim() || 'Não informado', status: 'novo' }); FM.salvar();
+    db.golpes.unshift({ id: FM.id('g'), quando: FM.hoje(), numero: FM.mostraFone(n), relato: r, quem: $('#g-quem').value.trim() || 'Não informado', status: 'novo' }); FM.salvar();
     G.innerHTML = '<h2><span class="mt">Recebido.</span></h2><p>O escritório já vê a sua denúncia no painel. Se você pagou, fale agora com o seu banco, peça a devolução pelo MED do Pix e registre boletim de ocorrência.</p>';
   });
 
@@ -67,7 +67,7 @@
       const er = !v('#f-nome') ? 'Falta o seu nome.' : !v('#f-sit') ? 'Escolha o assunto.' : FM.fone(v('#f-fone')).length < 10 ? 'Confira o WhatsApp, com DDD.' : !v('#f-rel') ? 'Conte o que aconteceu.' : !$('#f-ok').checked ? 'Falta autorizar o uso dos dados.' : '';
       $('#f-erro').textContent = er; if (er) return;
       const l = db.links.find(l => l.cod === origem); if (l) l.conversas++;
-      db.triagem.unshift({ id: FM.id('t'), quando: FM.hoje(), nome: v('#f-nome'), fone: v('#f-fone'), situacao: v('#f-sit'), relato: v('#f-rel'), docs: [...document.querySelectorAll('#f-docs input:checked')].map(i => i.value), origem: l ? l.nome : 'Site', status: 'nova' }); FM.salvar();
+      db.triagem.unshift({ id: FM.id('t'), quando: FM.hoje(), nome: v('#f-nome'), fone: FM.mostraFone(v('#f-fone')), situacao: v('#f-sit'), relato: v('#f-rel'), docs: [...document.querySelectorAll('#f-docs input:checked')].map(i => i.value), origem: l ? l.nome : 'Site', status: 'nova' }); FM.salvar();
       F.querySelector('fieldset').hidden = true; const o = $('#feito'); o.hidden = false;
       o.innerHTML = `<h3>${e(v('#f-nome').split(' ')[0])}, o escritório recebeu.</h3><p>O retorno vem só de ${db.canais.map(c => e(c.rotulo)).join(' ou ')}. Ninguém daqui pede Pix antes de contrato.</p><p>Demonstração: o seu relato já aparece na Triagem do painel.</p><a class="bt" href="painel.html#triagem">Ver no painel</a>`; o.focus(); o.scrollIntoView({ block: 'start' });
     });
